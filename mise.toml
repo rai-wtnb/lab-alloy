@@ -1,0 +1,69 @@
+# First time: mise trust && mise install && mise setup
+# List tasks: mise tasks
+
+[tools]
+# Alloy 6.2.0 needs Java 17 or later
+java = "temurin-17.0.21.1+2"
+
+[env]
+ALLOY_VERSION = "6.2.0"
+ALLOY_SHA256 = "6b8c1cb5bc93bedfc7c61435c4e1ab6e688a242dc702a394628d9a9801edb78d"
+ALLOY = ".cache/alloy-6.2.0.jar"
+
+[tasks.setup]
+description = "Download Alloy and print the Java version"
+quiet = true
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+if [ ! -f "$ALLOY" ]; then
+  mkdir -p .cache
+  curl -fsSL -o "$ALLOY.part" "https://github.com/AlloyTools/org.alloytools.alloy/releases/download/v$ALLOY_VERSION/org.alloytools.alloy.dist.jar"
+  mv "$ALLOY.part" "$ALLOY"
+fi
+echo "$ALLOY_SHA256  $ALLOY" | shasum -a 256 -c -
+java -version 2>&1 | head -1
+'''
+
+[tasks.try]
+description = "Run every command in your model.als (example: mise try 01)"
+quiet = true
+usage = 'arg "<lesson>" help="Lesson number, such as 01"'
+run = 'java -jar "$ALLOY" exec -t text -f -o "out/${usage_lesson?}" lessons/"${usage_lesson?}"-*/model.als'
+
+[tasks.show]
+description = "Print what one command found (example: mise show 01 courseRequiresItself)"
+quiet = true
+usage = '''
+arg "<lesson>" help="Lesson number, such as 01"
+arg "<command>" help="Name of a run or check command"
+'''
+run = 'java -jar "$ALLOY" exec -t text -c "${usage_command?}" -o - lessons/"${usage_lesson?}"-*/model.als'
+
+[tasks.solution]
+description = "Run every command in solution.als (example: mise solution 01)"
+quiet = true
+usage = 'arg "<lesson>" help="Lesson number, such as 01"'
+run = 'java -jar "$ALLOY" exec -t text -f -o "out/${usage_lesson?}-solution" lessons/"${usage_lesson?}"-*/solution.als'
+
+[tasks.solutions]
+description = "Run the solutions of all lessons"
+quiet = true
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+for f in lessons/*/solution.als; do
+  echo "$f"
+  java -jar "$ALLOY" exec -t text -f -o "out/all/$(basename "$(dirname "$f")")" "$f"
+done
+'''
+
+[tasks.gui]
+description = "Open the Alloy GUI, which draws instances as diagrams"
+quiet = true
+run = 'java -jar "$ALLOY" gui'
+
+[tasks.clean]
+description = "Delete the out/ folder"
+quiet = true
+run = "rm -rf out"
