@@ -13,6 +13,18 @@ Without a scope, a command tries up to three atoms of each top-level signature.
 
 So UNSAT means "none within the scope", not "none at all".
 
+## New syntax in this lesson
+
+| Syntax | Meaning |
+| --- | --- |
+| `check name for 4` | The scope follows the name or the braces, and comes before `expect` |
+| `but` | Introduces exceptions to the general number |
+| `exactly` | Makes a number exact instead of an upper bound |
+| `Int` | The built-in signature of integers. Its scope is a number of bits, not a number of atoms |
+| `for 4 Student, 1 Course` | Without a general number, every signature in the model needs its own |
+
+The table above shows how these combine.
+
 ## Exercise 1: A check that passes too easily
 
 [model.als](model.als) claims that no course has more than three students.

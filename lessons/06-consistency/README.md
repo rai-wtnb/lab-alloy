@@ -6,6 +6,15 @@ It just finds fewer instances, and with fewer instances every check passes more 
 [model.als](model.als) is the model from lesson 04 with two more facts, written by someone else.
 Everything passes.
 
+## New syntax in this lesson
+
+| Syntax | Meaning |
+| --- | --- |
+| `run anything {}` | A run with no constraint of its own. It asks whether any instance satisfies the facts |
+| `c.enrolled = Student - passed.c` | `=` between sets: both sides have exactly the same elements |
+| `Student` | A signature name used as an expression: the set of all students |
+| `A - B` | The elements of A that are not in B |
+
 ## Exercise
 
 1. Run `mise try 06` and confirm that there are no errors

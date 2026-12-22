@@ -14,6 +14,17 @@ Signatures can be related to each other, and a model can be split over several f
 In this lesson, [school.als](school.als) holds the signatures and [model.als](model.als) opens it and holds the commands.
 An opened name can be written with its module, as in `school/Course`, when two modules use the same name.
 
+## New syntax in this lesson
+
+The table above covers the declarations. The commands also use these.
+
+| Syntax | Meaning |
+| --- | --- |
+| `Teacher + Student` | The union of two signatures: everyone who is a teacher or a student |
+| `Person = Teacher + Student` | A claim about whole signatures, with no variable |
+| `level.Advanced` | `Advanced` is a `one sig`, so its name stands for its single atom: the courses whose level is advanced |
+| `some Assistant & Graduate` | Someone is in both subsets |
+
 ## Exercise 1: Predict
 
 1. Read [school.als](school.als)

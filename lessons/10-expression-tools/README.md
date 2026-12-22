@@ -10,6 +10,19 @@ These five tools appear often in larger models.
 | `Course <: term` | The field `term` of `Course` only. Needed when two signatures have a field of the same name |
 | `open util/ordering[Term]` | Puts the atoms of `Term` in a line. Gives `first`, `last`, `next`, `lt[a, b]` and others |
 
+## New syntax in this lesson
+
+The table above covers the five tools. The model also uses these.
+
+| Syntax | Meaning |
+| --- | --- |
+| `fun f[...]: Course -> Person` | A function can return a relation. `Course -> Person` is the type of pairs |
+| `c.(afterTakeover[c, p])` | A join with the result of a function. The parentheses are needed |
+| `lt[a, b]` | From `util/ordering`: a comes before b |
+| `first` | From `util/ordering`: the first atom in the order |
+| `all c: Course, p: c.prereqs \| P` | The second variable ranges over an expression that uses the first |
+| `sig Student in Person { term: one Term }` | A subset signature can have fields of its own |
+
 ## Exercise
 
 [model.als](model.als) has one fact, three functions and one predicate to complete.

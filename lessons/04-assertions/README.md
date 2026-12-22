@@ -6,6 +6,19 @@ If it finds one, either the claim or the model is wrong.
 [model.als](model.als) tracks which courses a student has passed.
 The claim is that a student in a course has passed everything that comes before it.
 
+## New syntax in this lesson
+
+| Syntax | Meaning |
+| --- | --- |
+| `assert name { ... }` | A named claim. It does nothing until a command checks it |
+| `check name` | Checks the assertion with that name |
+| `all c: Course, s: c.enrolled \| P` | A variable can range over any expression, not only a signature. Here s is every student enrolled in c |
+| `s.passed.prereqs` | Dots chain from left to right: the prerequisites of the courses that s has passed |
+| `sig Student { passed: set Course }` | Signatures can refer to each other. `Course` has a field of type `Student`, and `Student` has one of type `Course` |
+
+`check name` and `check name { ... }` are two ways to write the same thing.
+The first needs a separate `assert`. The second states the claim in the command itself, as in lesson 02.
+
 ## Exercise 1: Read the counterexample
 
 1. Run `mise try 04`. The check finds a counterexample

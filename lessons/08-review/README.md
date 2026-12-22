@@ -13,6 +13,15 @@ The timetable has four requirements.
 | Q3 | A teacher does not give two sessions in the same slot |
 | Q4 | A course can have several sessions |
 
+## New syntax in this lesson
+
+| Syntax | Meaning |
+| --- | --- |
+| `lone A` | A has at most one element. The multiplicity words also work as constraints on a set: `no`, `lone`, `one`, `some` |
+| `no disj a, b: Session \| P` | There are no two different sessions for which P holds |
+| `course.teacher.p` | Two fields read from the right: the sessions of the courses that p teaches |
+| `room.r & slot.t` | The sessions in room r that are also in slot t |
+
 ## Exercise
 
 1. Run `mise try 08` and confirm that there are no errors

@@ -5,6 +5,19 @@ A fact is a constraint that always holds. Alloy ignores every instance that brea
 In lesson 01, an assistant could be enrolled in their own course, and a course could require itself.
 Here you rule those out.
 
+## New syntax in this lesson
+
+| Syntax | Meaning |
+| --- | --- |
+| `fact name { ... }` | A fact. The name is optional and only for readers |
+| `no c: Course \| P` | P holds for no course. The same as `all c: Course \| not P` |
+| `all c: Course \| P` | Inside a fact: P must hold for every course |
+| `some disj a, b: Course \| P` | There are two different courses a and b for which P holds. Without `disj`, a and b may be the same course |
+| `<=` | Less than or equal. Also `<`, `>`, `>=` |
+| `c.^prereqs` | The courses reached from c by following `prereqs` one or more times |
+
+A fact with several lines requires all of them. Lines in braces are joined with `and`.
+
 ## Exercise
 
 1. Run `mise try 03` and see which commands differ from their `expect`

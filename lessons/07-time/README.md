@@ -23,6 +23,24 @@ So far an instance was one situation. With `var` fields, an instance is a trace:
 
 A `var` field that an action does not mention can take any value in the next state.
 
+## New syntax in this lesson
+
+The table above covers the temporal syntax. The model also uses these for the first time.
+
+| Syntax | Meaning |
+| --- | --- |
+| `pred enroll[s: Student, c: Course] { ... }` | A predicate: a named constraint with parameters. It is true or false, where a function returns a set |
+| `enroll[s, c]` | Uses the predicate. A predicate without parameters is used by its name alone, as in `stutter` |
+| `c->s` | The pair of c and s: one row of a relation |
+| `enrolled + c->s`, `enrolled - c->s` | The relation with that row added or removed |
+| `no enrolled` | The whole relation is empty: no course has any enrolled student |
+| `enrolled & waiting` | The rows that are in both relations |
+| `P or Q` | At least one of them holds |
+| `s not in A` | The same as `not (s in A)` |
+
+`enrolled` without a course in front of it is the whole relation, for all courses at once.
+`enrolled' = enrolled + c->s` therefore says two things: the pair is added, and nothing else changes.
+
 ## Exercise
 
 Two of the actions are wrong.

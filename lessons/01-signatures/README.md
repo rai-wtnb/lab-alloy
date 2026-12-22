@@ -10,6 +10,30 @@ The multiplicity of each field (`one`, `lone`, `set`) already decides which situ
 | `some` | One or more |
 | `set` | Any number, including zero |
 
+## New syntax in this lesson
+
+| Syntax | Meaning |
+| --- | --- |
+| `// ...` | A comment, to the end of the line |
+| `sig Course {}` | Declares a signature: a set of atoms. Alloy names the atoms `Course$0`, `Course$1`, ... |
+| `sig Teacher, Student {}` | Declares several signatures at once. Not used here, but common |
+| `teacher: one Teacher` | A field inside `sig Course { ... }`. It relates each course to teachers. Fields are separated by commas |
+| `run name { ... }` | A command. Asks Alloy to find an instance where the constraint in the braces holds |
+| `expect 1`, `expect 0` | The result you expect from the command: 1 for SAT, 0 for UNSAT |
+| `some c: Course \| P` | There is at least one course c for which P holds |
+| `c.teacher` | The teachers of c. The value of a field, read from the left |
+| `teacher.t` | The courses whose teacher is t. The same field, read from the right |
+| `no A` | A is empty |
+| `some A` | A is not empty |
+| `#A` | The number of elements in A |
+| `A & B` | The elements that are in both A and B |
+| `A in B` | Every element of A is in B. For a single atom: it is a member of B |
+| `=` | Equal. Works for numbers and for sets |
+
+`some` has two uses. `some c: Course | ...` introduces a variable, and `some c.assistant & c.enrolled` says that a set is not empty.
+
+Lesson 02 explains the expressions in more detail. Here you only need to read them.
+
 ## Exercise
 
 1. Read the signatures in [model.als](model.als)
