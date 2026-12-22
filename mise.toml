@@ -38,7 +38,17 @@ usage = '''
 arg "<lesson>" help="Lesson number, such as 01"
 arg "<command>" help="Name of a run or check command"
 '''
-run = 'java -jar "$ALLOY" exec -t text -c "${usage_command?}" -o - lessons/"${usage_lesson?}"-*/model.als'
+run = '''
+out=$(java -jar "$ALLOY" exec -t text -c "${usage_command?}" -o - lessons/"${usage_lesson?}"-*/model.als)
+status=$?
+if [ -n "$out" ]; then
+  printf '%s\n' "$out"
+elif [ "$status" -eq 0 ]; then
+  echo "Nothing to show: $usage_command is UNSAT, or no command has that name."
+  echo "A run that is UNSAT has no instance. A check that is UNSAT has no counterexample."
+fi
+exit "$status"
+'''
 
 [tasks.solution]
 description = "Run every command in solution.als (example: mise solution 01)"

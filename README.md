@@ -59,7 +59,7 @@ mise try 01
 | Command | What it does |
 | --- | --- |
 | `mise try 01` | Runs every command in `model.als` of lesson 01 |
-| `mise show 01 courseRequiresItself` | Runs one command and prints what it found |
+| `mise show 01 courseRequiresItself` | Runs one command and prints what it found. Says so when the command is UNSAT and there is nothing to show |
 | `mise solution 01` | Runs every command in `solution.als` |
 | `mise solutions` | Runs the solutions of all lessons |
 | `mise gui` | Opens the Alloy GUI. Open an `.als` file and press Execute to see instances as diagrams |
