@@ -39,8 +39,7 @@ arg "<lesson>" help="Lesson number, such as 01"
 arg "<command>" help="Name of a run or check command"
 '''
 run = '''
-out=$(java -jar "$ALLOY" exec -t text -c "${usage_command?}" -o - lessons/"${usage_lesson?}"-*/model.als)
-status=$?
+out=$(java -jar "$ALLOY" exec -t text -c "${usage_command?}" -o - lessons/"${usage_lesson?}"-*/model.als) && status=0 || status=$?
 if [ -n "$out" ]; then
   printf '%s\n' "$out"
 elif [ "$status" -eq 0 ]; then
